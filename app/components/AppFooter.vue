@@ -1,47 +1,26 @@
 <script setup lang="ts">
-const columns = [{
-  label: 'Resources',
-  children: [{
-    label: 'Help center'
-  }, {
-    label: 'Docs'
-  }, {
-    label: 'Roadmap'
-  }, {
-    label: 'Changelog'
-  }]
-}, {
-  label: 'Features',
-  children: [{
-    label: 'Affiliates'
-  }, {
-    label: 'Portal'
-  }, {
-    label: 'Jobs'
-  }, {
-    label: 'Sponsors'
-  }]
-}, {
-  label: 'Company',
-  children: [{
-    label: 'About'
-  }, {
-    label: 'Pricing'
-  }, {
-    label: 'Careers'
-  }, {
-    label: 'Blog'
-  }]
-}]
+import { useColorClasses } from '~/composable/useColorClasses'
+import { useCompany } from '~/composable/useCompany'
+
+const { bgColorFooter, titleColor, descColor, buttonTextColor } = useColorClasses()
+const { company } = useCompany()
+
+
+const columns = computed(() => [
+  {
+    label: company?.value?.name || 'Company Name',
+    children: [
+      { label: company?.value?.address || 'Company Address' }
+    ]
+  }
+])
 
 const toast = useToast()
-
 const email = ref('')
 const loading = ref(false)
 
 function onSubmit() {
   loading.value = true
-
   toast.add({
     title: 'Subscribed!',
     description: 'You\'ve been subscribed to our newsletter.'
@@ -50,74 +29,45 @@ function onSubmit() {
 </script>
 
 <template>
-  <USeparator
-    icon="i-simple-icons-nuxtdotjs"
-    class="h-px"
-  />
+  <USeparator class="h-px" />
 
-  <UFooter :ui="{ top: 'border-b border-default' }">
+  <UFooter :class="[bgColorFooter, 'transition-colors duration-300']" :ui="{ top: 'border-b border-default' }">
     <template #top>
       <UContainer>
         <UFooterColumns :columns="columns">
+          <template #default>
+            <div v-for="(col, i) in columns" :key="i">
+              <!-- Nama perusahaan besar -->
+              <p :class="[descColor, 'text-2xl font-bold mb-1 tracking-wider uppercase', 'drop-shadow-sm']">
+                {{ col.label }}
+              </p>
+
+              <!-- Alamat perusahaan -->
+              <p :class="[descColor, 'text-sm']">{{ col.children[0]?.label }}</p>
+            </div>
+          </template>
+
           <template #right>
             <form @submit.prevent="onSubmit">
-              <UFormField
-                name="email"
-                label="Subscribe to our newsletter"
-                size="lg"
-              >
-                <UInput
-                  v-model="email"
-                  type="email"
-                  class="w-full"
-                  placeholder="Enter your email"
-                >
+              <UFormField name="email" label="Subscribe to our newsletter" size="lg" :class="titleColor">
+                <UInput v-model="email" type="email" class="w-full" placeholder="Enter your email">
                   <template #trailing>
-                    <UButton
-                      type="submit"
-                      size="xs"
-                      label="Subscribe"
-                    />
+                    <UButton type="submit" size="xs" label="Subscribe" />
                   </template>
                 </UInput>
               </UFormField>
             </form>
           </template>
         </UFooterColumns>
+
+
       </UContainer>
     </template>
 
     <template #left>
-      <p class="text-sm text-muted">
-        Built with Nuxt UI • © {{ new Date().getFullYear() }}
+      <p :class="['text-sm', descColor]">
+        Alpha Cipta Teknologi • © {{ new Date().getFullYear() }}
       </p>
-    </template>
-
-    <template #right>
-      <UButton
-        to="https://go.nuxt.com/discord"
-        target="_blank"
-        icon="i-simple-icons-discord"
-        aria-label="Nuxt on Discord"
-        color="neutral"
-        variant="ghost"
-      />
-      <UButton
-        to="https://go.nuxt.com/x"
-        target="_blank"
-        icon="i-simple-icons-x"
-        aria-label="Nuxt on X"
-        color="neutral"
-        variant="ghost"
-      />
-      <UButton
-        to="https://github.com/nuxt-ui-templates/landing"
-        target="_blank"
-        icon="i-simple-icons-github"
-        aria-label="Nuxt UI on GitHub"
-        color="neutral"
-        variant="ghost"
-      />
     </template>
   </UFooter>
 </template>

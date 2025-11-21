@@ -5,4 +5,45 @@
 
 @theme {
   --font-sans: 'Public Sans', sans-serif;
+
+  /* color scale wajib untuk custom color */
+  --color-choco-50: #f3e8e3;
+  --color-choco-100: #e8d1c7;
+  --color-choco-200: #d3a98f;
+  --color-choco-300: #b98263;
+  --color-choco-400: #a4653f;
+  --color-choco-500: #8B4513;
+  --color-choco-600: #70380f;
+  --color-choco-700: #572b0c;
+  --color-choco-800: #3e1f09;
+  --color-choco-900: #281405;
+  --color-choco-950: #1a0d03;
+
+  --color-dark-50: #F8F4ED;
+  --color-dark-100: #F3E9D2;
+  /* title */
+  --color-dark-200: #D8C7A8;
+  --color-dark-300: #C7B299;
+  /* description */
+  --color-dark-400: #8C7660;
+  --color-dark-500: #6B5543;
+  --color-dark-600: #5A4636;
+  /* card background */
+  --color-dark-700: #3A2F26;
+  --color-dark-800: #2F261F;
+  --color-dark-900: #2A221B;
+  /* page background */
+  
+  --ui-color-choco-50: var(--color-choco-50);
+  --ui-color-choco-100: var(--color-choco-100);
+  --ui-color-choco-200: var(--color-choco-200);
+  --ui-color-choco-300: var(--color-choco-300);
+  --ui-color-choco-400: var(--color-choco-400);
+  --ui-color-choco-500: var(--color-choco-500);
+  --ui-color-choco-600: var(--color-choco-600);
+  --ui-color-choco-700: var(--color-choco-700);
+  --ui-color-choco-800: var(--color-choco-800);
+  --ui-color-choco-900: var(--color-choco-900);
+  --ui-color-choco-950: var(--color-choco-950);
+
 }

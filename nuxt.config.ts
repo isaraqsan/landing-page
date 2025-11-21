@@ -1,4 +1,3 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -6,6 +5,18 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxt/content'
   ],
+
+  runtimeConfig: {
+    public: {
+      API_URL: import.meta.env.NUXT_PUBLIC_API_URL,
+      API_UPLOAD: import.meta.env.NUXT_PUBLIC_API_UPLOAD,
+      COMPANYID: import.meta.env.NUXT_PUBLIC_COMPANY,
+      COMPANY_NAME: import.meta.env.NUXT_PUBLIC_COMPANY_NAME,
+      COMPANY_DESC: import.meta.env.NUXT_PUBLIC_COMPANY_DESC,
+
+    }
+  }
+  ,
 
   devtools: {
     enabled: true
@@ -23,9 +34,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: [
-        '/'
-      ]
+      routes: ['/']
     }
   },
 
